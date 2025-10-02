@@ -1,0 +1,1170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bella Fashion - Admin Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        /* CSS Variables matching your design */
+        :root {
+            --primary-dark: #7f1330;
+            --primary-light: #ffc6bf;
+            --secondary-dark: #003744;
+            --accent-coral: #fe8982;
+            --accent-cream: #fffee3;
+            --accent-pink: #b72552;
+            --white: #ffffff;
+            --black: #000000;
+            --gray-100: #f8f9fa;
+            --gray-200: #e9ecef;
+            --gray-300: #dee2e6;
+            --gray-400: #ced4da;
+            --gray-500: #adb5bd;
+            --gray-600: #6c757d;
+            --gray-700: #495057;
+            --gray-800: #343a40;
+            --gray-900: #212529;
+            --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.1);
+            --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.15);
+            --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.2);
+            --transition-fast: 0.2s ease;
+            --transition-normal: 0.3s ease;
+            --transition-slow: 0.5s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, var(--accent-cream) 0%, var(--primary-light) 50%, var(--white) 100%);
+            color: var(--gray-800);
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            width: 280px;
+            height: 100vh;
+            background: linear-gradient(180deg, var(--secondary-dark) 0%, #004d5c 100%);
+            position: fixed;
+            left: 0;
+            top: 0;
+            z-index: 1000;
+            transition: var(--transition-normal);
+            overflow-y: auto;
+        }
+
+        .sidebar.collapsed {
+            width: 80px;
+        }
+
+        .sidebar-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .sidebar-header .brand-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--accent-cream);
+            transition: var(--transition-normal);
+        }
+
+        .sidebar.collapsed .brand-name {
+            display: none;
+        }
+
+        .sidebar-toggle {
+            background: none;
+            border: none;
+            color: var(--accent-cream);
+            font-size: 1.2rem;
+            cursor: pointer;
+            padding: 0.5rem;
+            border-radius: 8px;
+            transition: var(--transition-fast);
+        }
+
+        .sidebar-toggle:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .sidebar-nav {
+            padding: 1rem 0;
+        }
+
+        .nav-item {
+            margin-bottom: 0.25rem;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem 1.5rem;
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: var(--transition-fast);
+            position: relative;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: var(--white);
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .nav-link.active::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: var(--accent-coral);
+        }
+
+        .nav-icon {
+            width: 20px;
+            text-align: center;
+            font-size: 1.1rem;
+        }
+
+        .nav-text {
+            transition: var(--transition-normal);
+        }
+
+        .sidebar.collapsed .nav-text {
+            display: none;
+        }
+
+        .sidebar.collapsed .nav-link {
+            justify-content: center;
+            padding: 1rem 0.5rem;
+        }
+
+        .main-content {
+            margin-left: 280px;
+            transition: var(--transition-normal);
+            min-height: 100vh;
+        }
+
+        .sidebar.collapsed + .main-content {
+            margin-left: 80px;
+        }
+
+        .top-header {
+            background: var(--white);
+            padding: 1rem 2rem;
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            justify-content: between;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .page-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: var(--primary-dark);
+            margin: 0;
+            flex: 1;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .search-box {
+            position: relative;
+            width: 300px;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 0.75rem 3rem 0.75rem 1rem;
+            border: 2px solid var(--gray-200);
+            border-radius: 25px;
+            background: var(--gray-100);
+            transition: var(--transition-normal);
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: var(--accent-coral);
+            box-shadow: 0 0 0 3px rgba(254, 137, 130, 0.1);
+        }
+
+        .search-icon {
+            position: absolute;
+            right: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--gray-500);
+        }
+
+        .notification-btn,
+        .profile-btn {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--white);
+            border: 2px solid var(--gray-200);
+            color: var(--gray-700);
+            text-decoration: none;
+            transition: var(--transition-normal);
+            position: relative;
+        }
+
+        .notification-btn:hover,
+        .profile-btn:hover {
+            background: var(--primary-dark);
+            color: var(--white);
+            border-color: var(--primary-dark);
+        }
+
+        .notification-badge {
+            position: absolute;
+            top: -4px;
+            right: -4px;
+            width: 18px;
+            height: 18px;
+            background: var(--accent-coral);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.7rem;
+            color: var(--white);
+            font-weight: 600;
+        }
+
+        .dashboard-content {
+            padding: 2rem;
+        }
+
+        .stats-row {
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: var(--white);
+            padding: 1.5rem;
+            border-radius: 16px;
+            box-shadow: var(--shadow-md);
+            transition: var(--transition-normal);
+            border: 1px solid var(--gray-200);
+            height: 100%;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .stat-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .stat-icon.revenue {
+            background: linear-gradient(45deg, var(--accent-coral), var(--accent-pink));
+            color: var(--white);
+        }
+
+        .stat-icon.orders {
+            background: linear-gradient(45deg, var(--primary-dark), var(--accent-pink));
+            color: var(--white);
+        }
+
+        .stat-icon.customers {
+            background: linear-gradient(45deg, var(--secondary-dark), var(--primary-dark));
+            color: var(--white);
+        }
+
+        .stat-icon.products {
+            background: linear-gradient(45deg, var(--accent-pink), var(--primary-dark));
+            color: var(--white);
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--gray-800);
+            margin-bottom: 0.5rem;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .stat-label {
+            color: var(--gray-600);
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-change {
+            font-size: 0.9rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+        }
+
+        .stat-change.positive {
+            color: #28a745;
+        }
+
+        .stat-change.negative {
+            color: #dc3545;
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .card {
+            background: var(--white);
+            border-radius: 16px;
+            padding: 1.5rem;
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--gray-200);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--gray-200);
+        }
+
+        .card-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.25rem;
+            color: var(--primary-dark);
+            margin: 0;
+        }
+
+        .btn-primary-custom {
+            background: linear-gradient(45deg, var(--primary-dark), var(--accent-pink));
+            border: none;
+            color: var(--white);
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            font-weight: 500;
+            transition: var(--transition-normal);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary-custom:hover {
+            background: linear-gradient(45deg, var(--accent-pink), var(--primary-dark));
+            color: var(--white);
+            transform: translateY(-2px);
+        }
+
+        .table-responsive {
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .table {
+            margin: 0;
+        }
+
+        .table th {
+            background: var(--gray-100);
+            border: none;
+            padding: 1rem;
+            font-weight: 600;
+            color: var(--gray-700);
+        }
+
+        .table td {
+            border: none;
+            padding: 1rem;
+            vertical-align: middle;
+        }
+
+        .table tbody tr {
+            border-bottom: 1px solid var(--gray-200);
+            transition: var(--transition-fast);
+        }
+
+        .table tbody tr:hover {
+            background: var(--gray-100);
+        }
+
+        .status-badge {
+            padding: 0.25rem 0.75rem;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .status-completed {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .status-pending {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .status-cancelled {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .activity-item {
+            display: flex;
+            align-items: start;
+            gap: 1rem;
+            padding: 1rem 0;
+            border-bottom: 1px solid var(--gray-200);
+        }
+
+        .activity-item:last-child {
+            border-bottom: none;
+        }
+
+        .activity-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+            flex-shrink: 0;
+        }
+
+        .activity-icon.order {
+            background: var(--primary-light);
+            color: var(--primary-dark);
+        }
+
+        .activity-icon.user {
+            background: var(--accent-cream);
+            color: var(--secondary-dark);
+        }
+
+        .activity-icon.product {
+            background: rgba(254, 137, 130, 0.2);
+            color: var(--accent-coral);
+        }
+
+        .activity-content {
+            flex: 1;
+        }
+
+        .activity-text {
+            margin: 0 0 0.25rem 0;
+            color: var(--gray-800);
+        }
+
+        .activity-time {
+            font-size: 0.8rem;
+            color: var(--gray-600);
+        }
+
+        .chart-container {
+            height: 300px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--gray-100);
+            border-radius: 12px;
+            color: var(--gray-600);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1200px) {
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                transform: translateX(-100%);
+                width: 280px;
+            }
+
+            .sidebar.active {
+                transform: translateX(0);
+            }
+
+            .main-content {
+                margin-left: 0;
+            }
+
+            .sidebar.collapsed + .main-content {
+                margin-left: 0;
+            }
+
+            .top-header {
+                padding: 1rem;
+            }
+
+            .page-title {
+                font-size: 1.5rem;
+            }
+
+            .search-box {
+                width: 200px;
+            }
+
+            .dashboard-content {
+                padding: 1rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .header-actions {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+
+            .search-box {
+                width: 100%;
+                order: 2;
+            }
+        }
+
+        /* Mobile sidebar overlay */
+        .sidebar-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 999;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition-normal);
+        }
+
+        .sidebar-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* Animations */
+        .fade-in {
+            animation: fadeIn 0.6s ease forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Sidebar -->
+    <div class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <button class="sidebar-toggle" id="sidebarToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+            <span class="brand-name">Bella Admin</span>
+        </div>
+        
+        <nav class="sidebar-nav">
+            <div class="nav-item">
+                <a href="#" class="nav-link active">
+                    <i class="nav-icon fas fa-tachometer-alt"></i>
+                    <span class="nav-text">Dashboard</span>
+                </a>
+            </div>
+            <div class="nav-item">
+                <a href="#" class="nav-link">
+                    <i class="nav-icon fas fa-store"></i>
+                    <span class="nav-text">Seller Applications</span>
+                </a>
+            </div>
+            <div class="nav-item">
+                <a href="#" class="nav-link">
+                    <i class="nav-icon fas fa-motorcycle"></i>
+                    <span class="nav-text">Rider Applications</span>
+                </a>
+            </div>
+            <div class="nav-item">
+                <a href="#" class="nav-link">
+                    <i class="nav-icon fas fa-clipboard-list"></i>
+                    <span class="nav-text">Orders Management</span>
+                </a>
+            </div>
+            <div class="nav-item">
+                <a href="#" class="nav-link">
+                    <i class="nav-icon fas fa-chart-bar"></i>
+                    <span class="nav-text">Reports</span>
+                </a>
+            </div>
+            <div class="nav-item">
+                <a href="#" class="nav-link">
+                    <i class="nav-icon fas fa-cog"></i>
+                    <span class="nav-text">Settings</span>
+                </a>
+            </div>
+        </nav>
+    </div>
+
+    <!-- Sidebar Overlay for Mobile -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Top Header -->
+        <header class="top-header">
+            <button class="sidebar-toggle d-md-none" id="mobileSidebarToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+            <h1 class="page-title">Dashboard</h1>
+            <div class="header-actions">
+                <div class="search-box">
+                    <input type="text" class="search-input" placeholder="Search...">
+                    <i class="fas fa-search search-icon"></i>
+                </div>
+                <a href="#" class="notification-btn">
+                    <i class="fas fa-bell"></i>
+                    <span class="notification-badge">3</span>
+                </a>
+                <a href="#" class="profile-btn">
+                    <i class="fas fa-user"></i>
+                </a>
+            </div>
+        </header>
+
+        <!-- Dashboard Content -->
+        <div class="dashboard-content">
+            <!-- Stats Row -->
+            <div class="row stats-row">
+                <div class="col-xl-3 col-md-6 mb-4">
+                    <div class="stat-card fade-in">
+                        <div class="stat-icon revenue">
+                            <i class="fas fa-dollar-sign"></i>
+                        </div>
+                        <div class="stat-value">$24,567</div>
+                        <div class="stat-label">Platform Revenue</div>
+                        <div class="stat-change positive">
+                            <i class="fas fa-arrow-up"></i>
+                            +12.5%
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xl-3 col-md-6 mb-4">
+                    <div class="stat-card fade-in">
+                        <div class="stat-icon orders">
+                            <i class="fas fa-clipboard-list"></i>
+                        </div>
+                        <div class="stat-value">1,458</div>
+                        <div class="stat-label">Active Orders</div>
+                        <div class="stat-change positive">
+                            <i class="fas fa-arrow-up"></i>
+                            +8.2%
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xl-3 col-md-6 mb-4">
+                    <div class="stat-card fade-in">
+                        <div class="stat-icon customers">
+                            <i class="fas fa-store"></i>
+                        </div>
+                        <div class="stat-value">47</div>
+                        <div class="stat-label">Active Sellers</div>
+                        <div class="stat-change positive">
+                            <i class="fas fa-arrow-up"></i>
+                            +15.3%
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xl-3 col-md-6 mb-4">
+                    <div class="stat-card fade-in">
+                        <div class="stat-icon products">
+                            <i class="fas fa-motorcycle"></i>
+                        </div>
+                        <div class="stat-value">23</div>
+                        <div class="stat-label">Active Riders</div>
+                        <div class="stat-change positive">
+                            <i class="fas fa-arrow-up"></i>
+                            +5.8%
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Content Grid -->
+            <div class="content-grid">
+                <!-- Pending Applications -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">Pending Applications</h3>
+                        <a href="#" class="btn-primary-custom">
+                            View All <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Application ID</th>
+                                    <th>Applicant Name</th>
+                                    <th>Type</th>
+                                    <th>Date Applied</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="applicationsTbody">
+                                <tr>
+                                    <td colspan="5" class="text-center py-4" id="applicationsLoader">
+                                        <i class="fas fa-spinner fa-spin"></i> Loading...
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Recent Activity -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">Recent Admin Activity</h3>
+                    </div>
+                    <div class="activity-list">
+                        <div class="activity-item">
+                            <div class="activity-icon order">
+                                <i class="fas fa-check"></i>
+                            </div>
+                            <div class="activity-content">
+                                <p class="activity-text">Seller application #SA2025004 approved</p>
+                                <span class="activity-time">5 minutes ago</span>
+                            </div>
+                        </div>
+                        <div class="activity-item">
+                            <div class="activity-icon user">
+                                <i class="fas fa-motorcycle"></i>
+                            </div>
+                            <div class="activity-content">
+                                <p class="activity-text">Rider application #RA2025001 approved</p>
+                                <span class="activity-time">15 minutes ago</span>
+                            </div>
+                        </div>
+                        <div class="activity-item">
+                            <div class="activity-icon product">
+                                <i class="fas fa-clipboard-list"></i>
+                            </div>
+                            <div class="activity-content">
+                                <p class="activity-text">Order #BF2025001 status updated to "Shipped"</p>
+                                <span class="activity-time">1 hour ago</span>
+                            </div>
+                        </div>
+                        <div class="activity-item">
+                            <div class="activity-icon order">
+                                <i class="fas fa-times"></i>
+                            </div>
+                            <div class="activity-content">
+                                <p class="activity-text">Seller application #SA2025005 rejected</p>
+                                <span class="activity-time">2 hours ago</span>
+                            </div>
+                        </div>
+                        <div class="activity-item">
+                            <div class="activity-icon user">
+                                <i class="fas fa-chart-line"></i>
+                            </div>
+                            <div class="activity-content">
+                                <p class="activity-text">Weekly revenue report generated</p>
+                                <span class="activity-time">3 hours ago</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Reports Overview -->
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">Platform Reports Overview</h3>
+                </div>
+                <div class="chart-container">
+                    <div class="text-center">
+                        <i class="fas fa-chart-bar fa-3x mb-3"></i>
+                        <p>Platform performance metrics and reports will be displayed here</p>
+                        <small class="text-muted">Revenue trends, seller performance, rider activity, and order analytics</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Sidebar functionality
+        const sidebar = document.getElementById('sidebar');
+        const sidebarToggle = document.getElementById('sidebarToggle');
+        const mobileSidebarToggle = document.getElementById('mobileSidebarToggle');
+        const sidebarOverlay = document.getElementById('sidebarOverlay');
+
+        // Desktop sidebar toggle
+        sidebarToggle.addEventListener('click', () => {
+            sidebar.classList.toggle('collapsed');
+        });
+
+        // Mobile sidebar toggle
+        mobileSidebarToggle.addEventListener('click', () => {
+            sidebar.classList.toggle('active');
+            sidebarOverlay.classList.toggle('active');
+        });
+
+        // Close sidebar when clicking overlay
+        sidebarOverlay.addEventListener('click', () => {
+            sidebar.classList.remove('active');
+            sidebarOverlay.classList.remove('active');
+        });
+
+        // Navigation link functionality
+        const navLinks = document.querySelectorAll('.nav-link');
+        navLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                // Remove active class from all links
+                navLinks.forEach(l => l.classList.remove('active'));
+                // Add active class to clicked link
+                e.currentTarget.classList.add('active');
+            });
+        });
+
+        // Observe all stat cards
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('fade-in');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.stat-card').forEach(card => {
+            observer.observe(card);
+        });
+
+        // Helper: read token from localStorage (support multiple keys)
+        // Helper: read token from localStorage (support multiple keys)
+        // Helper: read token from localStorage (support multiple keys)
+        function getAuthToken() {
+            const raw = localStorage.getItem('jwt_token')
+                || localStorage.getItem('token')
+                || localStorage.getItem('auth_token')
+                || localStorage.getItem('token_jwt')
+                || null;
+            if (!raw) return null;
+            let t = String(raw).trim();
+            // Remove surrounding quotes if present
+            if (t.startsWith('"') && t.endsWith('"')) t = t.slice(1, -1);
+            // Remove accidental "Bearer " prefix
+            t = t.replace(/^Bearer\s+/i, '').trim();
+            return t || null;
+        }
+
+        // Get current user from localStorage
+        function getCurrentUser() {
+            try {
+                const userStr = localStorage.getItem('user_info') || localStorage.getItem('loggedInUser');
+                return userStr ? JSON.parse(userStr) : null;
+            } catch (e) {
+                console.error('Error parsing user info:', e);
+                return null;
+            }
+        }
+
+        // Validate token + role before loading admin data.
+        document.addEventListener('DOMContentLoaded', async () => {
+            const token = getAuthToken();
+            const user = getCurrentUser();
+            
+            // Check if we have basic auth info
+            if (!token && !user) {
+                alert('Please log in with an admin account to access the admin dashboard.');
+                window.location.href = 'login.html';
+                return;
+            }
+
+            // If we have user info but no API token, allow demo mode
+            if (!token && user && user.role === 'admin') {
+                console.log('Running in demo mode for admin user:', user.email);
+                // Load demo applications data
+                renderDemoApplications();
+                return;
+            }
+
+            if (token) {
+                console.info('Admin dashboard: validating token (first 40 chars):', token.slice(0, 40) + (token.length > 40 ? '...' : ''));
+
+                try {
+                    // Try the auth/me endpoint when available
+                    const meRes = await fetch('/api/auth/me', {
+                        headers: { 'Authorization': 'Bearer ' + token, 'Accept': 'application/json' },
+                        cache: 'no-store'
+                    });
+
+                    if (meRes.status === 404) {
+                        // Endpoint not found on backend – fallback to loading applications directly.
+                        console.warn('/api/auth/me not found; falling back to /api/admin/applications');
+                        await fetchApplications();
+                        setInterval(updateStats, 30000);
+                        return;
+                    }
+
+                    if (!meRes.ok) {
+                        const body = await meRes.json().catch(()=>({ error: meRes.statusText }));
+                        console.error('Auth check failed:', body);
+                        
+                        // If API fails but we have admin user in localStorage, allow demo mode
+                        if (user && user.role === 'admin') {
+                            console.log('API auth failed, falling back to demo mode');
+                            renderDemoApplications();
+                            return;
+                        }
+                        
+                        alert('Authentication failed: ' + (body.error || meRes.statusText));
+                        window.location.href = 'login.html';
+                        return;
+                    }
+
+                    const body = await meRes.json();
+                    if (!body.user || body.user.role !== 'admin') {
+                        console.warn('User is not admin:', body.user);
+                        alert('Admin access required. Please log in with an admin account.');
+                        window.location.href = 'login.html';
+                        return;
+                    }
+
+                    // token ok and user is admin – now fetch applications
+                    await fetchApplications();
+                    setInterval(updateStats, 30000);
+                } catch (err) {
+                    console.error('Auth validation error', err);
+                    
+                    // If network error but we have admin user, allow demo mode
+                    if (user && user.role === 'admin') {
+                        console.log('Network error, falling back to demo mode for admin');
+                        renderDemoApplications();
+                        return;
+                    }
+                    
+                    alert('Authentication validation failed. Please log in again.');
+                    window.location.href = 'login.html';
+                }
+            }
+        });
+
+        // Demo applications data when API is not available
+        function renderDemoApplications() {
+            const demoApps = [
+                {
+                    id: 1,
+                    user_name: 'John Smith',
+                    email: 'john@example.com',
+                    application_type: 'seller',
+                    created_at: new Date().toISOString()
+                },
+                {
+                    id: 2,
+                    user_name: 'Sarah Wilson',
+                    email: 'sarah@example.com', 
+                    application_type: 'rider',
+                    created_at: new Date().toISOString()
+                }
+            ];
+            renderApplications(demoApps);
+        }
+
+        // --- Applications: fetch from backend and render ---
+        const applicationsTbody = document.getElementById('applicationsTbody');
+        const applicationsLoader = document.getElementById('applicationsLoader');
+
+        async function fetchApplications() {
+            const token = getAuthToken();
+            if (!token) {
+                applicationsTbody.innerHTML = '<tr><td colspan="5" class="text-center py-4 text-danger">Authentication required. Please login.</td></tr>';
+                return;
+            }
+
+            applicationsLoader && (applicationsLoader.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Loading...');
+
+            try {
+                const res = await fetch('/api/admin/applications', {
+                    headers: {
+                        'Authorization': `Bearer ${token}`,
+                        'Accept': 'application/json'
+                    },
+                    cache: 'no-store'
+                });
+
+                if (!res.ok) {
+                    const err = await res.json().catch(()=>({error: 'Failed to fetch'}));
+                    applicationsTbody.innerHTML = `<tr><td colspan="5" class="text-center py-4 text-danger">Error: ${err.error || res.statusText}</td></tr>`;
+                    return;
+                }
+
+                const body = await res.json();
+                const apps = Array.isArray(body.applications) ? body.applications : (body.applications || []);
+                renderApplications(apps);
+            } catch (e) {
+                console.error('fetchApplications error', e);
+                applicationsTbody.innerHTML = '<tr><td colspan="5" class="text-center py-4 text-danger">Network error while loading applications.</td></tr>';
+            }
+        }
+
+        function renderApplications(apps) {
+            if (!apps || apps.length === 0) {
+                applicationsTbody.innerHTML = '<tr><td colspan="5" class="text-center py-4 text-muted">No pending applications.</td></tr>';
+                return;
+            }
+
+            applicationsTbody.innerHTML = apps.map(app => {
+                const date = app.created_at ? new Date(app.created_at).toLocaleDateString() : '-';
+                const type = (app.application_type || '').charAt(0).toUpperCase() + (app.application_type || '').slice(1);
+                return `
+                    <tr data-app-id="${app.id}">
+                        <td>${escapeHtml(String(app.id))}</td>
+                        <td>${escapeHtml(app.user_name || app.email || 'Unknown')}</td>
+                        <td><span class="status-badge" style="background: var(--primary-light); color: var(--primary-dark);">${escapeHtml(type)}</span></td>
+                        <td>${escapeHtml(date)}</td>
+                        <td>
+                            <button class="btn btn-sm btn-success me-1 btn-approve" data-id="${app.id}"><i class="fas fa-check"></i></button>
+                            <button class="btn btn-sm btn-danger btn-reject" data-id="${app.id}"><i class="fas fa-times"></i></button>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+
+            // Wire buttons
+            document.querySelectorAll('.btn-approve').forEach(btn => btn.addEventListener('click', onApproveClick));
+            document.querySelectorAll('.btn-reject').forEach(btn => btn.addEventListener('click', onRejectClick));
+        }
+
+        function escapeHtml(s) {
+            if (s === null || s === undefined) return '';
+            return String(s)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#039;');
+        }
+
+        async function onApproveClick(e) {
+            const id = e.currentTarget.dataset.id;
+            if (!confirm('Approve this application?')) return;
+            await postApplicationAction(id, 'approve');
+        }
+
+        async function onRejectClick(e) {
+            const id = e.currentTarget.dataset.id;
+            if (!confirm('Reject this application?')) return;
+            await postApplicationAction(id, 'reject');
+        }
+
+        async function postApplicationAction(id, action) {
+            const token = getAuthToken();
+            if (!token) {
+                alert('Demo mode: Action would be performed in real system');
+                // Remove row visually in demo mode
+                const row = applicationsTbody.querySelector(`tr[data-app-id="${id}"]`);
+                if (row) {
+                    row.style.transition = 'all 0.25s ease';
+                    row.style.opacity = '0';
+                    row.style.transform = 'translateX(-10px)';
+                    setTimeout(()=> row.remove(), 260);
+                }
+                return;
+            }
+            
+            try {
+                const url = `/api/admin/applications/${id}/${action}`;
+                const res = await fetch(url, {
+                    method: 'POST',
+                    headers: {
+                        'Authorization': `Bearer ${token}`,
+                        'Content-Type': 'application/json'
+                    }
+                });
+                const body = await res.json().catch(()=>({}));
+                if (!res.ok) {
+                    console.warn('action error', body);
+                    alert(body.error || 'Action failed');
+                    return;
+                }
+
+                // remove row
+                const row = applicationsTbody.querySelector(`tr[data-app-id="${id}"]`);
+                if (row) {
+                    row.style.transition = 'all 0.25s ease';
+                    row.style.opacity = '0';
+                    row.style.transform = 'translateX(-10px)';
+                    setTimeout(()=> row.remove(), 260);
+                }
+            } catch (e) {
+                console.error('postApplicationAction error', e);
+                alert('Network error performing action');
+            }
+        }
+
+        function updateStats() {
+            const statsValues = document.querySelectorAll('.stat-value');
+            statsValues.forEach(stat => {
+                stat.style.transform = 'scale(1.05)';
+                setTimeout(() => stat.style.transform = 'scale(1)', 200);
+            });
+        }
+
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', () => {
+            try {
+                fetchApplications();
+            } catch (e) {
+                console.error(e);
+            }
+            setInterval(updateStats, 30000);
+            setInterval(() => {
+                // refresh notifications placeholder
+            }, 60000);
+        });
+    </script>
+</body>
+</html>

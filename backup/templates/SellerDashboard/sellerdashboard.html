@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Seller Dashboard - Bella Fashion</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/seller-dashboard.css">
+</head>
+<body>
+  <!-- Sidebar Toggle Button -->
+  <button class="sidebar-toggle d-lg-none" id="sidebarToggle">
+    <i class="fas fa-bars"></i>
+  </button>
+
+  <!-- Sidebar Overlay for Mobile -->
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <!-- Sidebar -->
+  <nav class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <a href="/templates/SellerDashboard/sellerdashboard.html" class="sidebar-brand">
+        <i class="fas fa-store"></i>
+        Bella Fashion
+      </a>
+    </div>
+    
+    <div class="sidebar-nav">
+      <div class="nav-section">
+        <div class="nav-section-title">Main</div>
+        <div class="nav-item">
+          <a href="/templates/SellerDashboard/sellerdashboard.html" class="nav-link active" data-section="dashboard">
+            <i class="fas fa-tachometer-alt"></i>
+            <span>Dashboard</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="nav-divider"></div>
+
+      <div class="nav-section">
+        <div class="nav-section-title">Products</div>
+        <div class="nav-item">
+          <a href="/templates/SellerDashboard/add_product.html" class="nav-link">
+            <i class="fas fa-plus-circle"></i>
+            <span>Add Product</span>
+          </a>
+        </div>
+        <div class="nav-item">
+          <a href="/templates/SellerDashboard/inventory.html" class="nav-link">
+            <i class="fas fa-box-open"></i>
+            <span>Manage Inventory</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="nav-divider"></div>
+
+      <div class="nav-section">
+        <div class="nav-section-title">Orders</div>
+        <div class="nav-item">
+          <a href="/templates/SellerDashboard/orders.html" class="nav-link">
+            <i class="fas fa-receipt"></i>
+            <span>View Orders</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="nav-divider"></div>
+
+      <div class="nav-section">
+        <div class="nav-section-title">Reports</div>
+        <div class="nav-item">
+          <a href="/templates/SellerDashboard/analytics.html" class="nav-link">
+            <i class="fas fa-chart-line"></i>
+            <span>Analytics</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <div class="main-content" id="mainContent">
+    <header class="main-header">
+      <nav class="navbar navbar-expand-lg">
+        <div class="container-fluid">
+          <div class="d-flex align-items-center w-100">
+            <div class="d-lg-none me-3">
+              <!-- Space for mobile sidebar toggle -->
+            </div>
+            
+            <a class="navbar-brand d-none d-lg-block" href="#">
+              <span class="brand-name">Seller Dashboard</span>
+            </a>
+            
+            <button class="navbar-toggler ms-auto" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+              <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+              <ul class="navbar-nav ms-auto">
+                <li class="nav-item dropdown">
+                  <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                    <i class="fas fa-user me-1"></i> Seller Account
+                  </a>
+                  <ul class="dropdown-menu dropdown-menu-end">
+                    <li><a class="dropdown-item" href="#"><i class="fas fa-user-circle me-2"></i>Profile</a></li>
+                    <li><a class="dropdown-item" href="#"><i class="fas fa-cog me-2"></i>Settings</a></li>
+                    <li><hr class="dropdown-divider"></li>
+                    <li><a class="dropdown-item" href="/templates/Public/index.html"><i class="fas fa-home me-2"></i>Home</a></li>
+                    <li><a class="dropdown-item text-danger" href="/templates/Authenticator/login.html" onclick="logout()">
+                        <i class="fas fa-sign-out-alt me-2"></i>Logout</a>
+                    </li>
+                  </ul>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <!-- Dashboard Header -->
+    <section class="dashboard-header">
+      <div class="container-fluid">
+        <h1 class="mb-1">Seller Dashboard</h1>
+        <p class="text-muted">Manage products, track orders, and view performance.</p>
+      </div>
+    </section>
+
+    <main class="container-fluid my-4">
+      <!-- Dashboard Section -->
+      <div class="content-section active" id="dashboardSection">
+        <!-- Stats Row -->
+        <div class="row g-3 mb-4">
+          <div class="col-md-3">
+            <div class="card p-3">
+              <h6 class="text-muted mb-1">Total Revenue</h6>
+              <div class="fs-4 fw-bold" id="statRevenue">$12,450.00</div>
+            </div>
+          </div>
+          <div class="col-md-3">
+            <div class="card p-3">
+              <h6 class="text-muted mb-1">Total Orders</h6>
+              <div class="fs-4 fw-bold" id="statOrders">156</div>
+            </div>
+          </div>
+          <div class="col-md-3">
+            <div class="card p-3">
+              <h6 class="text-muted mb-1">Total Products</h6>
+              <div class="fs-4 fw-bold" id="statProducts">42</div>
+            </div>
+          </div>
+          <div class="col-md-3">
+            <div class="card p-3">
+              <h6 class="text-muted mb-1">Pending Orders</h6>
+              <div class="fs-4 fw-bold text-warning" id="statPending">8</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Recent Activity -->
+        <div class="card p-3">
+          <h5 class="mb-3">Welcome to Your Dashboard</h5>
+          <p class="text-muted mb-0">Use the sidebar navigation to manage your products, view orders, and track your business performance. Get started by adding your first product!</p>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="/static/js/seller-dashboard.js"></script>
+</body>
+</html>
